@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     bot_token: str = Field(alias="BOT_TOKEN")
     database_url: str = Field(alias="DATABASE_URL")
 
+    telegram_proxy_url: str | None = Field(default=None, alias="TELEGRAM_PROXY_URL")
+    telegram_timeout_sec: int = Field(default=45, alias="TELEGRAM_TIMEOUT_SEC")
+
     forum_chat_id: int = Field(alias="FORUM_CHAT_ID")
 
     city_perm_thread_id: int = Field(alias="CITY_PERM_THREAD_ID")

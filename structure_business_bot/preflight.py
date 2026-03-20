@@ -4,6 +4,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
 
 from structure_business_bot.auth_secrets import SEED_CODES
@@ -30,8 +31,9 @@ async def run_preflight() -> None:
     if not settings.bot_token or ":" not in settings.bot_token:
         errors.append("BOT_TOKEN: не задан или выглядит некорректно.")
 
-    if "project_cleaning" not in settings.database_url:
-        errors.append("DATABASE_URL: по ТЗ должен указывать на БД `project_cleaning` (см. .env).")
+    db_name = make_url(settings.database_url).database
+    if db_name != "structure_business_bot":
+        errors.append(f"DATABASE_URL: база должна быть `structure_business_bot`, сейчас: `{db_name}`")
 
     if settings.forum_chat_id >= 0:
         errors.append("FORUM_CHAT_ID: должен быть отрицательным chat_id супергруппы (обычно начинается с -100...).")
@@ -72,7 +74,7 @@ async def run_preflight() -> None:
         except DBAPIError as exc:
             raise PreflightError(
                 "Ошибка при инициализации БД. Похоже, база уже содержит старую схему/типы. "
-                "Решение: создайте чистую БД `project_cleaning` ИЛИ сбросьте схему: "
+                "Решение: используйте чистую БД `structure_business_bot` ИЛИ сбросьте схему: "
                 "`DROP SCHEMA public CASCADE; CREATE SCHEMA public;` (ОСТОРОЖНО: удалит все данные).\n\n"
                 f"Текст ошибки: {exc}"
             ) from exc

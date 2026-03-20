@@ -1,0 +1,32 @@
+2026-03-20 14:11:24,152 | INFO | aiogram.dispatcher | Start polling
+2026-03-20 14:11:24,744 | INFO | aiogram.dispatcher | Run polling for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:11:29,459 | INFO | aiogram.dispatcher | Polling stopped
+2026-03-20 14:11:29,719 | INFO | aiogram.dispatcher | Polling stopped for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:22:48,561 | INFO | aiogram.dispatcher | Start polling
+2026-03-20 14:23:09,655 | INFO | aiogram.dispatcher | Polling stopped
+2026-03-20 14:31:55,785 | INFO | aiogram.dispatcher | Start polling
+2026-03-20 14:31:56,078 | INFO | aiogram.dispatcher | Run polling for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:31:56,089 | INFO | aiogram.dispatcher | Polling stopped for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:31:56,090 | INFO | aiogram.dispatcher | Polling stopped
+2026-03-20 14:40:37,570 | INFO | aiogram.dispatcher | Start polling
+2026-03-20 14:40:38,101 | INFO | aiogram.dispatcher | Run polling for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:40:38,102 | INFO | aiogram.dispatcher | Polling stopped for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:40:38,102 | INFO | aiogram.dispatcher | Polling stopped
+2026-03-20 14:43:05,205 | INFO | aiogram.dispatcher | Start polling
+2026-03-20 14:43:05,713 | INFO | aiogram.dispatcher | Run polling for bot @structure_business_bot id=8339584939 - 'structure_business_bot'
+2026-03-20 14:43:08,553 | INFO | aiogram.event | Update id=318806682 is handled. Duration 2717 ms by bot id=8339584939
+2026-03-20 14:43:21,438 | INFO | aiogram.event | Update id=318806683 is handled. Duration 233 ms by bot id=8339584939
+2026-03-20 14:43:54,728 | INFO | aiogram.event | Update id=318806684 is handled. Duration 13546 ms by bot id=8339584939
+2026-03-20 14:43:57,346 | INFO | aiogram.event | Update id=318806685 is handled. Duration 6375 ms by bot id=8339584939
+2026-03-20 14:46:01,067 | ERROR | aiogram.dispatcher | Failed to fetch updates - TelegramNetworkError: HTTP Client says - ServerDisconnectedError: Server disconnected
+2026-03-20 14:46:01,068 | WARNING | aiogram.dispatcher | Sleep for 1.000000 seconds and try again... (tryings = 0, bot id = 8339584939)
+2026-03-20 14:46:23,918 | ERROR | aiogram.dispatcher | Failed to fetch updates - ConnectionResetError: [WinError 64] Указанное сетевое имя более недоступно
+2026-03-20 14:46:23,918 | WARNING | aiogram.dispatcher | Sleep for 1.374651 seconds and try again... (tryings = 1, bot id = 8339584939)
+2026-03-20 14:46:27,340 | ERROR | aiogram.dispatcher | Failed to fetch updates - ProxyConnectionError: [Errno 22] Couldn't connect to proxy 127.0.0.1:10809 [Удаленный компьютер отклонил это сетевое подключение]
+2026-03-20 14:46:27,340 | WARNING | aiogram.dispatcher | Sleep for 1.911764 seconds and try again... (tryings = 2, bot id = 8339584939)
+2026-03-20 14:46:31,305 | ERROR | aiogram.dispatcher | Failed to fetch updates - ProxyConnectionError: [Errno 22] Couldn't connect to proxy 127.0.0.1:10809 [Удаленный компьютер отклонил это сетевое подключение]
+2026-03-20 14:46:31,305 | WARNING | aiogram.dispatcher | Sleep for 2.431119 seconds and try again... (tryings = 3, bot id = 8339584939)
+2026-03-20 14:46:35,778 | ERROR | aiogram.dispatcher | Failed to fetch updates - ProxyConnectionError: [Errno 22] Couldn't connect to proxy 127.0.0.1:10809 [Удаленный компьютер отклонил это сетевое подключение]
+2026-03-20 14:46:35,778 | WARNING | aiogram.dispatcher | Sleep for 3.233766 seconds and try again... (tryings = 4, bot id = 8339584939)
+2026-03-20 14:46:36,650 | INFO | aiogram.dispatcher | Polling stopped
+2026-03-20 14:46:36,923 | INFO | aiogram.dispatcher | Polling stopped for bot @structure_business_bot id=8339584939 - 'structure_business_bot'

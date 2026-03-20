@@ -1,10 +1,12 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import asyncio
 import logging
 from pathlib import Path
 
 from aiogram import Bot, Dispatcher
+from aiogram.client.session.aiohttp import AiohttpSession
+from aiogram.exceptions import TelegramNetworkError
 from aiogram.fsm.storage.memory import MemoryStorage
 
 from structure_business_bot.config import load_settings
@@ -23,7 +25,12 @@ async def run_bot() -> None:
         handlers=[logging.FileHandler(settings.log_file, encoding="utf-8"), logging.StreamHandler()],
     )
 
-    bot = Bot(token=settings.bot_token)
+    proxy_url = settings.telegram_proxy_url
+    # В aiogram AiohttpSession параметр `timeout` — это float (секунды), а не aiohttp.ClientTimeout.
+    # Proxy (HTTP/SOCKS) реализуется через пакет aiohttp-socks.
+    session = AiohttpSession(proxy=proxy_url, timeout=float(settings.telegram_timeout_sec))
+
+    bot = Bot(token=settings.bot_token, session=session)
     dp = Dispatcher(storage=MemoryStorage())
 
     engine = create_engine(settings)
@@ -40,10 +47,26 @@ async def run_bot() -> None:
     dp.include_router(cleaner.router)
     dp.include_router(orders.router)
 
+    backoff_sec = 2
+    attempts_left = 5
     try:
-        await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+        while True:
+            try:
+                await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+                break
+            except TelegramNetworkError as exc:
+                attempts_left -= 1
+                logging.error(
+                    "Не удается подключиться к api.telegram.org (TelegramNetworkError). "
+                    "Проверьте интернет/фаервол/прокси. Ошибка: %s",
+                    exc,
+                )
+                if attempts_left <= 0:
+                    raise
+                logging.info("Повтор через %s сек... (осталось попыток: %s)", backoff_sec, attempts_left)
+                await asyncio.sleep(backoff_sec)
+                backoff_sec = min(backoff_sec * 2, 60)
     finally:
         await bot.session.close()
         await engine.dispose()
-        await asyncio.sleep(0)  # allow graceful close
-
+        await asyncio.sleep(0)
